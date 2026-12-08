@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two Islands, Two Stories</title>
+<style>
+/* VOICE everyday: a classroom activity, serious subject, calm and clear
+   IDEA two walls: Ellis Island's granite and Angel Island's carved wooden barracks
+   PICTURE a harbor-to-bay panorama header; the stone wall poem canvas is the working picture
+   COLOUR white ground, harbor-slate ink, granite greys, redwood brown, chalk yellow accent
+   TYPE system sans heavy for display, system sans text (no web fonts so Chromebooks never block it)
+   LAYOUT title over panorama band; steps stacked; step 2 bank left / wall right; step 3 two walls side by side; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10181e);--ink:light-dark(#14232e,#e6ecef);--mute:light-dark(#4d5d68,#a4b3bc);--line:light-dark(#d5dbdf,#2b3a44);--panel:light-dark(#f2f5f6,#17232b);--harbor:light-dark(#22506e,#7fb4d4);--chalk:#e8b923;--st:light-dark(#cfcbc2,#5d5b56);--st2:light-dark(#a9a59c,#47453f);--stdark:light-dark(#7d7a72,#33312d);--wood:light-dark(#7a3d1c,#5a2c13);--wood2:light-dark(#94512a,#6e3a1b);--carve:#f6e3c8;--sky:light-dark(#dcebf2,#1d3442);--sea:light-dark(#5d8fae,#244a61);--sea2:light-dark(#8fb6cc,#3a6a84);--sun:#f2c14e;--verd:#6aa595;--brick:#a5523a;--hill:light-dark(#7ba05b,#3f5c33);--hill2:light-dark(#5d8444,#2f4826);--skin:#c98f66}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px;font-weight:800}
+h3{font-size:18px;margin:0 0 6px}
+.lede{font-size:17px;color:var(--mute);max-width:62ch;margin:0}
+.muted{color:var(--mute);font-size:14px}
+.hero{padding-bottom:0}
+.scene{height:clamp(150px,20vw,230px);position:relative;border-bottom:4px solid var(--harbor)}
+.scene svg,.card svg{--ink:#14232e}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px;font-weight:600;padding-top:10px}
+.tags span:last-child{text-align:right}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);padding:9px 14px;min-height:44px;font-weight:600}
+button:hover{background:var(--panel)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
+button.primary{background:var(--harbor);border-color:var(--harbor);color:var(--bg)}
+button.primary:hover{filter:brightness(1.1)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.small{min-height:36px;padding:5px 11px;font-size:14px}
+.stephead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card.on{border-color:var(--harbor);box-shadow:0 0 0 2px var(--harbor)}
+.card svg{display:block;width:100%;height:auto;aspect-ratio:160/96;background:var(--sky)}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bucket{font-size:13px;font-weight:700;color:var(--harbor)}
+.who{font-weight:700;font-size:17px;line-height:1.25}
+blockquote{margin:0;font-size:16px;line-height:1.5;border-left:3px solid var(--st2);padding-left:12px;flex:1}
+.card button{align-self:start}
+.unlocked{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px}
+.unlocked b{background:var(--panel);border-radius:5px;padding:1px 7px;font-weight:600;color:var(--ink)}
+.builder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.bank{background:var(--panel);border-radius:12px;padding:16px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.tile{min-height:40px;padding:6px 12px;border-radius:6px;border:1.5px solid var(--st2);background:var(--bg);font-weight:600;font-size:15px}
+.tile.poetic{border-color:var(--harbor);color:var(--harbor)}
+.tile.conn{font-weight:500}
+.own{display:flex;gap:8px}.own input{flex:1;padding:8px 10px}
+.empty{font-size:14px;color:var(--mute);font-style:italic;margin:6px 0 14px}
+.wall{border-radius:12px;padding:14px;background:var(--stdark);display:grid;gap:10px}
+.course{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:62px;padding:8px 10px 8px 56px;border-radius:6px;position:relative;cursor:pointer;background:repeating-linear-gradient(90deg,var(--st) 0 118px,var(--st2) 118px 121px);border:2px solid transparent}
+.course.sel{border-color:var(--chalk);box-shadow:0 0 0 2px var(--chalk)}
+.course .n{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:var(--stdark);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.course.sel .n{background:var(--chalk);color:#14232e}
+.course .hint{color:#2c2a26;font-size:14px;font-style:italic;background:color-mix(in srgb,var(--st) 85%,white);padding:2px 8px;border-radius:4px}
+.stone{background:#f3f1ec;color:#1d1b18;border:1px solid #8c887f;border-radius:4px;padding:5px 10px;font-weight:700;font-size:16px;min-height:36px;box-shadow:0 2px 0 #8c887f}
+.stone:hover{background:#fff;text-decoration:line-through}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.tools .grow{flex:1}
+.lockmsg{font-size:14px;color:var(--mute)}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panelhead{font-weight:800;font-size:18px;margin-bottom:2px}
+.ellis{background:var(--stdark);border-radius:12px;padding:18px;color:#fff}
+.ellis .poem{background:#f3f1ec;color:#1d1b18;border-radius:6px;padding:16px 18px;margin-top:12px;font-size:19px;line-height:1.5;font-weight:600;box-shadow:inset 0 0 0 3px #b8b4aa}
+.angel{background:repeating-linear-gradient(90deg,var(--wood) 0 46px,var(--wood2) 46px 49px,var(--wood) 49px 120px,color-mix(in srgb,var(--wood) 80%,black) 120px 122px);border-radius:12px;padding:18px;color:#fff}
+.angel .sub,.ellis .sub{font-size:14px;color:#f1e8dc;opacity:.92}
+.qbtn{display:block;width:100%;text-align:left;margin-top:10px;background:#3a1b0b;border:1.5px solid #c98b55;color:var(--carve);font-size:17px;font-weight:600;line-height:1.4;padding:12px 14px}
+.qbtn:hover{background:#4c2510}
+.qbtn[aria-pressed=true]{background:var(--carve);color:#3a1b0b;border-color:var(--chalk);box-shadow:0 0 0 3px var(--chalk)}
+.credit{font-size:13px;color:#f1e8dc;margin-top:12px}
+.context{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:15px}
+.context p{margin:0;background:var(--panel);border-radius:10px;padding:12px 14px}
+textarea,input[type=text]{font:inherit;font-size:16px;width:100%;border:1.5px solid var(--st2);border-radius:8px;padding:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:170px;resize:vertical}
+.reflect{margin-top:22px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px;align-items:start}
+.starters{background:var(--panel);border-radius:10px;padding:12px 14px;font-size:15px}
+.starters ul{margin:6px 0 0;padding-left:18px}
+.starters li{margin-bottom:6px}
+.count{font-size:14px;font-weight:600;margin-top:6px}
+.count.ok{color:#2e7d4f}
+.export{background:var(--panel)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:14px;max-height:340px;overflow:auto;margin:12px 0 0}
+.status{font-weight:600;font-size:15px;color:var(--harbor)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.confirm{background:var(--chalk);color:#14232e;border-color:var(--chalk)}
+.locked .gate{display:none}
+@media(max-width:900px){.cards{grid-template-columns:1fr}.card{flex-direction:row}.card svg{width:40%;aspect-ratio:auto;height:100%;min-height:150px}.builder,.twin,.reflect,.context{grid-template-columns:1fr}}
+@media(max-width:560px){.card{flex-direction:column}.card svg{width:100%;aspect-ratio:160/96;min-height:0}.course{padding-left:50px}.course .n{width:32px;height:32px}.tags{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.stone,.tile{transition:transform .12s}.tile:active{transform:scale(.94)}}
+</style>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+  <h1>Two Islands, Two Stories</h1>
+  <p class="lede">Ellis Island vs. Angel Island. Read three Ellis Island voices, build a wall message from their words, then set it beside poems carved into Angel Island's barracks walls.</p>
+</div></header>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--bg)"/></linearGradient></defs>
+<rect width="1200" height="240" fill="url(#sk)"/>
+<rect y="186" width="1200" height="54" fill="var(--sea)"/>
+<path d="M0 198q30-5 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0" stroke="var(--sea2)" stroke-width="2" fill="none"/>
+<path d="M0 216q40-5 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" stroke="var(--sea2)" stroke-width="2" fill="none"/>
+<!-- Ellis Island main building -->
+<rect x="40" y="180" width="440" height="10" fill="var(--st2)"/>
+<rect x="110" y="110" width="300" height="72" fill="var(--brick)"/>
+<rect x="110" y="104" width="300" height="8" fill="var(--st)"/>
+<g fill="var(--st)"><rect x="140" y="126" width="16" height="34" rx="8"/><rect x="176" y="126" width="16" height="34" rx="8"/><rect x="212" y="126" width="16" height="34" rx="8"/><rect x="292" y="126" width="16" height="34" rx="8"/><rect x="328" y="126" width="16" height="34" rx="8"/><rect x="364" y="126" width="16" height="34" rx="8"/></g>
+<path d="M232 182v-44a28 28 0 0 1 56 0v44z" fill="var(--st)"/>
+<g fill="var(--brick)"><rect x="100" y="70" width="24" height="112"/><rect x="396" y="70" width="24" height="112"/><rect x="226" y="70" width="22" height="40"/><rect x="272" y="70" width="22" height="40"/></g>
+<g fill="var(--verd)"><path d="M98 72a14 16 0 0 1 28 0z"/><path d="M394 72a14 16 0 0 1 28 0z"/><path d="M224 72a13 15 0 0 1 26 0z"/><path d="M270 72a13 15 0 0 1 26 0z"/></g>
+<g stroke="var(--verd)" stroke-width="3"><path d="M112 56v-10M408 56v-10M237 57v-10M283 57v-10"/></g>
+<rect x="40" y="166" width="70" height="16" fill="var(--st2)"/><rect x="420" y="166" width="60" height="16" fill="var(--st2)"/>
+<!-- ferry -->
+<path d="M540 196h120l-12 14h-96z" fill="var(--ink)"/><rect x="566" y="182" width="64" height="14" fill="var(--st)"/><rect x="590" y="168" width="10" height="14" fill="var(--ink)"/>
+<!-- Angel Island -->
+<path d="M700 190q80-110 200-120q120-6 200 50q60 40 100 70z" fill="var(--hill)"/>
+<path d="M820 190q60-60 160-70q90 0 160 70z" fill="var(--hill2)"/>
+<g fill="var(--hill2)"><circle cx="760" cy="150" r="14"/><circle cx="782" cy="140" r="12"/><circle cx="1110" cy="150" r="12"/></g>
+<rect x="880" y="132" width="200" height="56" fill="var(--wood2)"/>
+<path d="M870 134l110-30l110 30z" fill="var(--wood)"/>
+<g stroke="var(--wood)" stroke-width="2"><path d="M880 146h200M880 160h200M880 174h200"/></g>
+<g fill="var(--carve)" opacity=".9"><rect x="900" y="142" width="16" height="14"/><rect x="940" y="142" width="16" height="14"/><rect x="1004" y="142" width="16" height="14"/><rect x="1044" y="142" width="16" height="14"/></g>
+<rect x="970" y="160" width="20" height="28" fill="var(--wood)"/>
+<rect x="840" y="186" width="300" height="6" fill="var(--wood)"/>
+</svg></div>
+<div class="band" style="padding-block:0"><div class="wrap tags"><span>Ellis Island, New York Harbor · 1892–1954</span><span>Angel Island, San Francisco Bay · 1910–1940</span></div></div>
+
+<main id="app">
+<section class="band" id="step1"><div class="wrap">
+  <div class="stephead">
+    <div><h2>Step 1: Read your three sources</h2><p class="lede">You were dealt one voice from each stage of the Ellis Island journey. Read each one, then unlock its words.</p></div>
+    <button id="deal" class="small">Shuffle / Deal new hand</button>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p class="note">The Ellis Island personas and quotes are illustrative composites written from documented immigrant experiences, not quotations from real individuals.</p>
+</div></section>
+
+<section class="band" id="step2" style="padding-top:0"><div class="wrap">
+  <div class="stephead"><div><h2>Step 2: Build your Ellis Island wall message</h2><p class="lede">Pick a line on the wall, then click words to set them in stone. Click a placed stone to remove it.</p></div></div>
+  <div class="builder">
+    <div class="bank">
+      <h3>Words from your sources</h3><div id="poetic"></div>
+      <h3>Connector words</h3><div class="tiles" id="conn"></div>
+      <h3>Action and sense words</h3><div class="tiles" id="verbs"></div>
+      <h3><label for="own">Your own word</label></h3>
+      <form id="ownf" class="own"><input type="text" id="own" maxlength="24" placeholder="Up to 2 words" autocomplete="off"><button class="small" type="submit">Add to line</button></form>
+      <p class="muted" id="ownmsg" role="status" style="margin:6px 0 0">Need a word the bank doesn't have? Type it here.</p>
+    </div>
+    <div>
+      <div class="wall" id="wall" role="group" aria-label="Ellis Island stone wall, four lines"></div>
+      <div class="tools">
+        <button class="small" id="undo">Undo</button>
+        <button class="small" id="clearline">Clear line</button>
+        <button class="small" id="clearall">Clear all</button>
+        <span class="grow"></span>
+        <button class="primary" id="lock">Lock in my poem</button>
+      </div>
+      <p class="lockmsg" id="lockmsg"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="step3" hidden style="padding-top:0"><div class="wrap">
+  <div class="stephead"><div><h2>Step 3: Two islands, side by side</h2><p class="lede">Choose one Angel Island line that contrasts with your Ellis Island message.</p></div><button class="small" id="edit">Edit my poem</button></div>
+  <div class="twin">
+    <div class="ellis"><div class="panelhead">My Ellis Island wall message</div><div class="sub">Stone, New York Harbor</div><div class="poem" id="mypoem"></div></div>
+    <div class="angel"><div class="panelhead">Angel Island barracks wall</div><div class="sub">Carved and brushed onto wooden walls by Chinese detainees</div><div id="quotes"></div><div class="credit">Excerpts from Angel Island Poems 43, 3 and 10, in <i>Island: Poetry and History of Chinese Immigrants on Angel Island, 1910–1940</i>, ed. Him Mark Lai, Genny Lim and Judy Yung.</div></div>
+  </div>
+  <div class="context">
+    <p><b>Ellis Island.</b> Most European arrivals passed inspection in a few hours. About 2% were turned away, usually for illness or the chance they would need public support.</p>
+    <p><b>Angel Island.</b> Under the Chinese Exclusion Act of 1882, Chinese arrivals were held for interrogation for weeks, sometimes many months. Over 200 poems on the barracks walls were rediscovered in 1970.</p>
+  </div>
+  <div class="reflect">
+    <div>
+      <label for="refl"><h3>Reflection</h3></label>
+      <p class="muted" style="margin:0 0 8px">How do your Ellis Island message and your Angel Island line contrast? How do they challenge the "Melting Pot" story that every immigrant was welcomed and blended in the same way?</p>
+      <textarea id="refl" placeholder="Write at least 50 words."></textarea>
+      <div class="count" id="count">0 / 50 words</div>
+    </div>
+    <div>
+      <button class="small" id="startbtn" aria-expanded="false">Show sentence starters</button>
+      <div class="starters" id="starters" hidden><b>Try one of these</b><ul>
+        <li>My Ellis Island line says "___," but the Angel Island poet writes "___."</li>
+        <li>The word "___" suggests ___, while "___" shows ___.</li>
+        <li>The Melting Pot story claims ___. These two voices show that ___.</li>
+        <li>One group was ___ while another was ___ because of laws like ___.</li>
+      </ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band export" id="step4" hidden><div class="wrap">
+  <h2>Step 4: Turn it in</h2>
+  <div class="reflect" style="margin-top:12px">
+    <div>
+      <label for="name"><b>Your name</b></label>
+      <input type="text" id="name" autocomplete="name" placeholder="First and last name">
+      <div class="tools"><button class="primary" id="copy">Copy my completed activity</button><span class="status" id="status" role="status"></span></div>
+      <p class="muted" id="needs"></p>
+    </div>
+    <div><p class="muted" style="margin:0">Paste it into your Google Classroom assignment as a private comment or in a Doc. Your work saves in this browser as you go.</p></div>
+  </div>
+  <pre id="preview"></pre>
+</div></section>
+</main>
+
+<script>
+{
+const A={
+statue:`<rect width="160" height="96" fill="var(--sky)"/><circle cx="34" cy="22" r="9" fill="var(--sun)"/><rect y="68" width="160" height="28" fill="var(--sea)"/><path d="M96 68h32l-5-12h-22z" fill="var(--st2)"/><path d="M103 56l3-26h12l3 26z" fill="var(--verd)"/><path d="M116 34l7-20" stroke="var(--verd)" stroke-width="4" stroke-linecap="round"/><path d="M120 13h6l-3-7z" fill="var(--sun)"/><circle cx="112" cy="27" r="5" fill="var(--verd)"/><path d="M106 24l-4-4M112 22v-6M118 24l4-4" stroke="var(--verd)" stroke-width="2"/><path d="M10 66h46l-7 8H17z" fill="var(--ink)"/><rect x="28" y="52" width="4" height="14" fill="var(--ink)"/><path d="M0 80q20-4 40 0t40 0t40 0t40 0" stroke="var(--sea2)" stroke-width="2" fill="none"/>`,
+deck:`<rect width="160" height="96" fill="var(--sky)"/><g fill="var(--st2)"><rect x="96" y="24" width="10" height="34"/><rect x="110" y="16" width="12" height="42"/><rect x="126" y="30" width="9" height="28"/><rect x="138" y="22" width="12" height="36"/></g><rect y="56" width="160" height="40" fill="var(--sea)"/><path d="M0 62h160v34H0z" fill="var(--ink)"/><g fill="var(--skin)"><circle cx="24" cy="44" r="6"/><circle cx="44" cy="42" r="6"/><circle cx="64" cy="45" r="6"/><circle cx="84" cy="43" r="5"/></g><g fill="var(--brick)"><path d="M16 62q8-14 16 0z"/><path d="M57 62q7-13 14 0z"/></g><g fill="var(--harbor)"><path d="M36 62q8-15 16 0z"/><path d="M78 62q6-12 12 0z"/></g><path d="M40 37q4-6 8 0" fill="var(--wood)"/><rect x="0" y="60" width="160" height="3" fill="var(--st)"/>`,
+fog:`<rect width="160" height="96" fill="var(--sky)"/><rect y="62" width="160" height="34" fill="var(--sea)"/><g fill="var(--st)" opacity=".85"><rect x="-10" y="30" width="90" height="10" rx="5"/><rect x="60" y="44" width="110" height="10" rx="5"/><rect x="20" y="54" width="70" height="8" rx="4"/></g><path d="M40 70h70l-10 12H52z" fill="var(--ink)"/><rect x="70" y="56" width="5" height="14" fill="var(--ink)"/><rect x="50" y="62" width="22" height="9" rx="2" fill="var(--wood2)"/><path d="M50 66h22" stroke="var(--sun)" stroke-width="1.5"/><g stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"><path d="M100 18q5-5 10 0q5-5 10 0"/><path d="M124 30q4-4 8 0q4-4 8 0"/></g>`,
+stairs:`<rect width="160" height="96" fill="var(--st)"/><path d="M0 96V80h30V66h30V52h30V38h30V24h40v72z" fill="var(--st2)"/><path d="M0 80h30M30 66h30M60 52h30M90 38h30M120 24h40" stroke="var(--stdark)" stroke-width="2"/><circle cx="78" cy="22" r="7" fill="var(--skin)"/><path d="M70 30h16l3 22H67z" fill="var(--harbor)"/><path d="M71 52v14M85 52l4 12" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><text x="77" y="45" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui">E</text><g stroke="var(--ink)" stroke-width="3" stroke-linecap="round"><path d="M130 10v12"/></g><circle cx="130" cy="6" r="5" fill="var(--ink)"/><rect x="124" y="14" width="12" height="10" rx="2" fill="var(--ink)"/>`,
+eye:`<rect width="160" height="96" fill="var(--sky)"/><path d="M20 48q60-44 120 0q-60 44-120 0z" fill="#fff" stroke="var(--ink)" stroke-width="3"/><circle cx="80" cy="48" r="17" fill="var(--wood2)"/><circle cx="80" cy="48" r="8" fill="var(--ink)"/><circle cx="85" cy="43" r="3" fill="#fff"/><path d="M28 36q52-36 104 0" stroke="var(--ink)" stroke-width="4" fill="none"/><path d="M118 84L96 34q-4-8 4-10q6-1 6 6" stroke="var(--stdark)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M110 70q3 6 0 10" stroke="var(--harbor)" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+desk:`<rect width="160" height="96" fill="var(--st)"/><rect x="0" y="60" width="160" height="36" fill="var(--wood2)"/><rect x="0" y="58" width="160" height="5" fill="var(--wood)"/><path d="M40 62l40-8l40 8l-40 6z" fill="#fff" stroke="var(--stdark)"/><path d="M80 54v14" stroke="var(--stdark)"/><g stroke="var(--st2)"><path d="M50 60l25-4M50 63l25-4M88 57l24 4M88 60l24 4"/></g><circle cx="40" cy="28" r="9" fill="var(--skin)"/><path d="M28 58q0-20 12-20t12 20z" fill="var(--ink)"/><circle cx="120" cy="28" r="9" fill="var(--skin)"/><path d="M108 58q0-20 12-20t12 20z" fill="var(--harbor)"/><g fill="var(--ink)" font-family="system-ui" font-weight="800"><text x="72" y="32" font-size="26">?</text></g><rect x="58" y="8" width="44" height="12" rx="6" fill="var(--chalk)"/><text x="80" y="17.5" text-anchor="middle" font-size="9" font-weight="700" fill="#14232e" font-family="system-ui">No. 29</text>`,
+post:`<rect width="160" height="96" fill="var(--sky)"/><rect y="78" width="160" height="18" fill="var(--st2)"/><rect x="18" y="16" width="14" height="64" fill="var(--wood2)"/><rect x="14" y="12" width="22" height="8" fill="var(--wood)"/><circle cx="74" cy="30" r="9" fill="var(--skin)"/><path d="M62 78l4-38h16l4 38z" fill="var(--brick)"/><path d="M66 24q8-10 16 0" fill="var(--wood)"/><circle cx="98" cy="28" r="9" fill="var(--skin)"/><path d="M88 78l2-40h16l2 40z" fill="var(--ink)"/><rect x="89" y="16" width="18" height="6" fill="var(--ink)"/><path d="M82 46q8 6 10 0" stroke="var(--skin)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M86 18q-2-6 3-8q4 2 1 8z" fill="var(--brick)"/><path d="M118 74h22v-12h-22z" fill="var(--wood)"/>`,
+ferry:`<rect width="160" height="96" fill="var(--sky)"/><g fill="var(--st2)"><rect x="8" y="22" width="14" height="40"/><rect x="26" y="10" width="12" height="52"/><rect x="42" y="28" width="16" height="34"/><rect x="62" y="16" width="10" height="46"/><rect x="128" y="26" width="24" height="36"/></g><rect y="60" width="160" height="36" fill="var(--sea)"/><path d="M70 66h76l-10 12H80z" fill="var(--ink)"/><rect x="86" y="54" width="46" height="12" fill="#fff"/><rect x="104" y="42" width="8" height="12" fill="var(--brick)"/><g fill="var(--harbor)"><rect x="90" y="57" width="6" height="5"/><rect x="100" y="57" width="6" height="5"/><rect x="110" y="57" width="6" height="5"/><rect x="120" y="57" width="6" height="5"/></g><rect x="14" y="70" width="38" height="18" rx="2" fill="var(--chalk)" transform="rotate(-8 33 79)"/><text x="33" y="83" text-anchor="middle" font-size="8" font-weight="800" fill="#14232e" font-family="system-ui" transform="rotate(-8 33 79)">WEST</text>`,
+bread:`<rect width="160" height="96" fill="var(--st)"/><rect y="66" width="160" height="30" fill="var(--wood2)"/><ellipse cx="62" cy="62" rx="36" ry="16" fill="#e7c48c"/><path d="M34 56q28-22 56 0" fill="#d9a65e"/><g stroke="#b9834a" stroke-width="2"><path d="M46 52l6 8M60 48l6 9M74 48l6 8"/></g><rect x="100" y="38" width="44" height="22" rx="3" fill="#7fae7a" stroke="var(--ink)"/><circle cx="122" cy="49" r="6" fill="none" stroke="var(--ink)"/><text x="104" y="46" font-size="7" font-weight="800" fill="var(--ink)" font-family="system-ui">1</text><circle cx="118" cy="74" r="9" fill="var(--sun)" stroke="#b58a24" stroke-width="2"/><path d="M14 82h30l4-8H18z" fill="var(--ink)"/>`
+};
+const BUCKETS=["Arrival in NY Harbor","Inspection & Processing","Stepping Ashore"];
+const CARDS=[
+{id:"a1",b:0,who:"Giuseppe, 19, a farmworker from Calabria, Italy",yr:1907,art:"statue",q:"When the green lady lifted her torch out of the morning, every man on deck took off his hat. Twelve days of salt and hope, and here she was, as if she had been waiting for us.",w:["green lady","lifted torch","salt and hope","the long crossing"]},
+{id:"a2",b:0,who:"Hannah, 15, from a village near Minsk, Russian Empire",yr:1911,art:"deck",q:"Below in steerage it was so dark we forgot the sun. Then Mama wrapped her shawl around both of us and we climbed up, and the city of towers rose out of the water. We held our breath.",w:["steerage dark","mother's shawl","city of towers","we held our breath"]},
+{id:"a3",b:0,who:"Bridget, 17, traveling alone from County Cork, Ireland",yr:1892,art:"fog",q:"I had one trunk and my brother's letter. The fog was lifting, the gulls were crying over us, and I thought even the sky here must have a new name.",w:["fog lifting","one trunk","gulls crying","a new name for the sky"]},
+{id:"b1",b:1,who:"Nikos, 24, a fisherman from the island of Chios, Greece",yr:1910,art:"stairs",q:"They watched us climb the stairs. A man with a piece of chalk marked my coat with a letter. Six seconds, they say, is all it takes for them to decide what is wrong with you.",w:["chalk on my coat","climbing stairs","being watched","six seconds"]},
+{id:"b2",b:1,who:"Erzsébet, 22, a seamstress from Hungary",yr:1913,art:"eye",q:"The doctor turned my eyelid up with a buttonhook. My eyes burned. My aunt had warned me: do not cry, or they will think you are sick and send you home.",w:["the buttonhook","eyes burning","do not cry","a doctor's stare"]},
+{id:"b3",b:1,who:"Stanisław, 30, a coal miner from Galicia, Poland",yr:1905,art:"desk",q:"In the great hall the clerk asked me twenty-nine questions through a stranger who spoke my tongue. Do you have work? Who paid your ticket? Every answer was a door, opening or closing.",w:["twenty-nine questions","a stranger's tongue","do you have work?","my answer, my door"]},
+{id:"c1",b:2,who:"Mária, 20, from a farm in Slovakia",yr:1909,art:"post",q:"At the post where families wait, I saw my husband for the first time in three years. Your arms, I said, at last your arms. We both had tears like rain.",w:["kissing post","your arms","at last","tears like rain"]},
+{id:"c2",b:2,who:"Elias, 26, a peddler from Mount Lebanon, Ottoman Syria",yr:1912,art:"ferry",q:"They pinned a ticket west to my coat and put me on the ferry. Behind me the island grew small. Ahead, streets full of noise, and a door opened that I could not see the end of.",w:["ticket west","the ferry","streets of noise","a door opened"]},
+{id:"c3",b:2,who:"Józef, 16, from a town near Kraków, Poland",yr:1920,art:"bread",q:"I traded my coins for my first dollar and bought white bread so soft I laughed. Uncle said, tomorrow we buy new shoes. I thought: so this is where home begins.",w:["first dollar","white bread","new shoes","home begins"]}
+];
+const CONN=["I","we","my","our","us","the","a","and","but","of","to","with","into","across","after","finally","here","no","free"];
+const VERBS=["saw","heard","felt","held","waited","carried","crossed","climbed","dreamed","found","lost","left","became","was","were","is"];
+const ANGEL=["Imprisoned in the wooden building day after day","My freedom withheld","When will I be homeward bound?","With laws harsh as tigers, I had a taste of all the barbarities"];
+const KEY="two-islands-v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pick=b=>{const p=CARDS.filter(c=>c.b===b);return p[Math.floor(Math.random()*p.length)].id};
+const fresh=()=>({hand:[0,1,2].map(pick),unlocked:[],lines:[[],[],[],[]],sel:0,hist:[],locked:false,angel:null,refl:"",name:"",starters:false});
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const hd=window.claude?.hot?.data;
+if(hd&&hd.hand)S=hd;
+if(!S||!Array.isArray(S.hand)||S.hand.length!==3)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+const card=id=>CARDS.find(c=>c.id===id);
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+const poemText=()=>S.lines.map(l=>l.join(" ")).filter(Boolean);
+
+function renderCards(){
+  $("cards").innerHTML=S.hand.map(id=>{const c=card(id),on=S.unlocked.includes(id);
+    return `<article class="card${on?" on":""}"><svg viewBox="0 0 160 96" role="img" aria-label="Illustration: ${esc(BUCKETS[c.b])}">${A[c.art]}</svg><div class="body"><div class="bucket">${esc(BUCKETS[c.b])}</div><div class="who">${esc(c.who)}, ${c.yr}</div><blockquote>"${esc(c.q)}"</blockquote>${on?`<div class="unlocked">Unlocked: ${c.w.map(w=>`<b>${esc(w)}</b>`).join("")}</div>`:`<button class="small primary" data-unlock="${id}">Unlock 4 words</button>`}</div></article>`}).join("");
+}
+function renderBank(){
+  const got=S.hand.filter(id=>S.unlocked.includes(id));
+  $("poetic").innerHTML=got.length?`<div class="tiles">${got.flatMap(id=>card(id).w).map(w=>`<button class="tile poetic" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>`:`<p class="empty">Unlock a card in Step 1 to add its words here.</p>`;
+  if(got.length&&got.length<3)$("poetic").insertAdjacentHTML("beforeend",`<p class="empty">${3-got.length} more card${got.length===2?"":"s"} to unlock.</p>`);
+  $("conn").innerHTML=CONN.map(w=>`<button class="tile conn" data-w="${esc(w)}">${esc(w)}</button>`).join("");
+  $("verbs").innerHTML=VERBS.map(w=>`<button class="tile conn" data-w="${esc(w)}">${esc(w)}</button>`).join("");
+}
+function renderWall(){
+  $("wall").innerHTML=S.lines.map((l,i)=>`<div class="course${S.sel===i?" sel":""}" data-line="${i}" role="button" tabindex="0" aria-pressed="${S.sel===i}" aria-label="Line ${i+1}${S.sel===i?", selected":""}"><span class="n">${i+1}</span>${l.length?l.map((w,j)=>`<button class="stone" data-rm="${i}:${j}" title="Remove">${esc(w)}</button>`).join(""):`<span class="hint">${S.sel===i?"Click words to place them here":"Empty line"}</span>`}</div>`).join("");
+  const ready=S.lines.every(l=>l.length);
+  $("lock").disabled=!ready;
+  $("lockmsg").textContent=ready?"All four lines are set. Lock it in when you're happy with it.":`Fill all four lines to lock in. ${S.lines.filter(l=>l.length).length} of 4 done.`;
+  $("undo").disabled=!S.hist.length;
+}
+function renderStep3(){
+  $("step3").hidden=$("step4").hidden=!S.locked;
+  document.body.classList.toggle("locked",S.locked);
+  ["undo","clearline","clearall","lock"].forEach(id=>$(id).disabled=S.locked||$(id).disabled);
+  $("deal").disabled=S.locked;$("deal").title=S.locked?"Click Edit my poem in Step 3 to shuffle again":"";
+  if(!S.locked)return;
+  $("mypoem").innerHTML=poemText().map(esc).join("<br>");
+  $("quotes").innerHTML=ANGEL.map((q,i)=>`<button class="qbtn" data-q="${i}" aria-pressed="${S.angel===i}">"${esc(q)}"</button>`).join("");
+  $("starters").hidden=!S.starters;$("startbtn").textContent=S.starters?"Hide sentence starters":"Show sentence starters";$("startbtn").setAttribute("aria-expanded",S.starters);
+  renderExport();
+}
+function exportText(){
+  const src=S.hand.map((id,i)=>{const c=card(id);return `${i+1}. ${BUCKETS[c.b]}: ${c.who}, ${c.yr}`}).join("\n");
+  return `TWO ISLANDS, TWO STORIES: Ellis Island vs. Angel Island
+Name: ${S.name.trim()||"(no name)"}
+
+MY DEALT SOURCES
+${src}
+
+MY ELLIS ISLAND WALL MESSAGE
+${poemText().join("\n")}
+
+ANGEL ISLAND LINE I CHOSE
+"${S.angel==null?"(none chosen)":ANGEL[S.angel]}"
+(Angel Island Poems 43, 3, 10)
+
+MY REFLECTION (${words(S.refl)} words)
+${S.refl.trim()||"(not written yet)"}`;
+}
+function renderExport(){
+  const n=words(S.refl);
+  $("count").textContent=`${n} / 50 words`;$("count").className="count"+(n>=50?" ok":"");
+  const need=[];if(S.angel==null)need.push("choose an Angel Island line");if(n<50)need.push(`write ${50-n} more word${50-n===1?"":"s"}`);if(!S.name.trim())need.push("add your name");
+  $("needs").textContent=need.length?"Before copying: "+need.join(", ")+".":"Ready to copy.";
+  $("copy").disabled=need.length>0;
+  $("preview").textContent=exportText();
+}
+function all(){renderCards();renderBank();renderWall();renderStep3();save()}
+
+function place(w){if(S.locked)return;S.lines[S.sel].push(w);S.hist.push(S.sel);renderWall();save()}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,[data-line]");if(!t)return;
+  if(t.dataset.unlock){if(!S.unlocked.includes(t.dataset.unlock))S.unlocked.push(t.dataset.unlock);renderCards();renderBank();save();return}
+  if(t.dataset.w!=null){place(t.dataset.w);return}
+  if(t.dataset.rm){if(S.locked)return;const[i,j]=t.dataset.rm.split(":").map(Number);S.lines[i].splice(j,1);const k=S.hist.lastIndexOf(i);if(k>-1)S.hist.splice(k,1);S.sel=i;renderWall();save();return}
+  if(t.dataset.line!=null){if(S.locked)return;S.sel=+t.dataset.line;renderWall();save();return}
+  if(t.dataset.q!=null){S.angel=+t.dataset.q;renderStep3();save();return}
+});
+$("wall").addEventListener("keydown",e=>{const t=e.target.closest("[data-line]");if(t&&e.target===t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();S.sel=+t.dataset.line;renderWall();save();$("wall").querySelector(`[data-line="${S.sel}"]`).focus()}});
+$("undo").onclick=()=>{const i=S.hist.pop();if(i!=null&&S.lines[i].length)S.lines[i].pop();renderWall();save()};
+$("clearline").onclick=()=>{S.lines[S.sel]=[];S.hist=S.hist.filter(i=>i!==S.sel);renderWall();save()};
+let armAll=0;$("clearall").onclick=()=>{if(!armAll){armAll=1;$("clearall").textContent="Click again to clear";$("clearall").classList.add("confirm");setTimeout(()=>{armAll=0;$("clearall").textContent="Clear all";$("clearall").classList.remove("confirm")},3000);return}armAll=0;$("clearall").textContent="Clear all";$("clearall").classList.remove("confirm");S.lines=[[],[],[],[]];S.hist=[];renderWall();save()};
+$("lock").onclick=()=>{S.locked=true;all();$("step3").scrollIntoView({behavior:"smooth",block:"start"})};
+$("edit").onclick=()=>{S.locked=false;all();$("step2").scrollIntoView({behavior:"smooth",block:"start"})};
+$("deal").onclick=()=>{const old=S.hand.join();let tries=0;do{S.hand=[0,1,2].map(pick)}while(S.hand.join()===old&&tries++<10);S.unlocked=S.unlocked.filter(id=>S.hand.includes(id));all();};
+$("ownf").onsubmit=e=>{e.preventDefault();const m=$("ownmsg");if(S.locked){m.textContent="Click Edit my poem to change your wall.";return}
+  const v=$("own").value.trim().replace(/\s+/g," ");if(!v){m.textContent="Type a word first.";return}
+  if(v.split(" ").length>2){m.textContent="Two words at most.";return}
+  place(v);$("own").value="";m.textContent=`Added "${v}" to line ${S.sel+1}.`};
+$("refl").oninput=e=>{S.refl=e.target.value;renderExport();save()};
+$("name").oninput=e=>{S.name=e.target.value;renderExport();save()};
+$("startbtn").onclick=()=>{S.starters=!S.starters;renderStep3();save()};
+$("copy").onclick=async()=>{const txt=exportText();let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true}catch(e){
+    try{const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}catch(e2){}}
+  if(ok){$("status").textContent="Copied. Paste it into Google Classroom."}
+  else{$("status").textContent="Couldn't copy automatically. Select the text below and press Ctrl+C.";const r=document.createRange();r.selectNodeContents($("preview"));const s=getSelection();s.removeAllRanges();s.addRange(r)}};
+$("refl").value=S.refl;$("name").value=S.name;
+all();
+}
+</script>
+
+</body>
+</html>
