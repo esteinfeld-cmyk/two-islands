@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Final Review Bingo</title>
+<style>
+/* VOICE everyday: a review game for 9th graders, many of them reading below grade level
+   IDEA a printed bingo card; finished squares get a dauber stamp
+   PICTURE the 3x3 card itself, big, at the top under a modest title
+   COLOUR white ground, deep teal ink, dauber coral for stamps, one soft colour per unit
+   TYPE system sans (no web fonts, so school filters can't block it), heavy for display
+   LAYOUT title + name fields, then the card; a square opens its activity in place of the card; phone stacks 3x3 smaller */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a1d);--ink:light-dark(#0f3640,#e3eef0);--mute:light-dark(#4a6268,#a3b8bd);--line:light-dark(#cfdcdf,#2a3f45);--panel:light-dark(#f1f6f7,#16262a);--teal:light-dark(#0f6e78,#5cc2cc);--dab:#e8553e;--good:light-dark(#1f7a45,#5fd391);--bad:light-dark(#b3261e,#ff8a80);--u1:light-dark(#fde2cf,#4a2f1f);--u2:light-dark(#d9efd9,#1f3d26);--u3:light-dark(#e6dcfa,#33284d);--u4:light-dark(#fbd9dd,#4a2228);--u5:light-dark(#d6e9fb,#1d3550);--u6:light-dark(#fff0bf,#4a3d12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:850}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px;font-weight:800}
+h3{font-size:19px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.muted{color:var(--mute);font-size:15px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:end;margin-bottom:18px}
+.names{display:flex;flex-wrap:wrap;gap:10px}
+.names label{display:grid;gap:2px;font-size:14px;font-weight:600}
+input[type=text],textarea{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);color:var(--ink);width:100%}
+.names input{width:200px}
+textarea{min-height:96px;resize:vertical}
+button{font:inherit;font-size:16px;cursor:pointer;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);padding:9px 16px;min-height:44px;font-weight:650}
+button:hover{background:var(--panel)}
+button.primary{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--dab);outline-offset:2px}
+.status{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-weight:700;margin-bottom:12px}
+.pill{background:var(--panel);border-radius:999px;padding:4px 12px;font-size:15px}
+.pill.win{background:var(--dab);color:#fff}
+.card{border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--ink)}
+.letters{display:grid;grid-template-columns:repeat(3,1fr);color:var(--bg);text-align:center;font-weight:900;font-size:clamp(20px,3vw,30px);letter-spacing:.1em;padding:6px 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--ink)}
+.sq{position:relative;background:var(--bg);border:0;border-radius:0;min-height:clamp(150px,20vw,200px);padding:14px 14px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;font-weight:600}
+.sq:hover{background:var(--panel)}
+.sq svg.ic{width:44px;height:44px;flex:none}
+.sq .nm{font-size:clamp(16px,2vw,20px);font-weight:800;line-height:1.15}
+.sq .ds{font-size:14px;color:var(--mute);font-weight:500;line-height:1.35}
+.sq .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.chip{font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px;color:var(--ink)}
+.c1{background:var(--u1)}.c2{background:var(--u2)}.c3{background:var(--u3)}.c4{background:var(--u4)}.c5{background:var(--u5)}.c6{background:var(--u6)}
+.sq.star{background:color-mix(in srgb,var(--u6) 55%,var(--bg))}
+.stamp{position:absolute;right:10px;top:10px;width:74px;height:74px;border-radius:50%;background:color-mix(in srgb,var(--dab) 80%,transparent);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px;transform:rotate(-12deg);box-shadow:inset 0 0 0 4px color-mix(in srgb,#fff 30%,transparent)}
+.sq.line{background:color-mix(in srgb,var(--dab) 12%,var(--bg))}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.view{max-width:860px;margin:0 auto}
+.back{margin-bottom:14px}
+.box{background:var(--panel);border-radius:12px;padding:16px 18px;margin:12px 0}
+.frame{font-size:15px;color:var(--mute);margin:4px 0 6px}
+.frame b{color:var(--ink)}
+.done{background:color-mix(in srgb,var(--good) 14%,var(--bg));border:2px solid var(--good);border-radius:10px;padding:10px 14px;font-weight:700;margin:14px 0}
+.todo{border:2px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:15px;color:var(--mute);margin:14px 0}
+.flash{perspective:900px;margin:10px 0}
+.fc{width:100%;min-height:210px;border:2px solid var(--ink);border-radius:14px;background:var(--bg);display:grid;place-items:center;padding:22px;text-align:center;font-size:clamp(22px,3vw,30px);font-weight:800}
+.fc.back{font-size:19px;font-weight:600;background:var(--panel)}
+.fc small{display:block;font-size:15px;font-weight:500;color:var(--mute);margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row .grow{flex:1}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.match .col{display:grid;gap:8px;align-content:start}
+.mt{text-align:left;font-weight:600;min-height:52px;line-height:1.3}
+.mt.sel{border-color:var(--dab);box-shadow:0 0 0 3px var(--dab)}
+.mt.ok{background:color-mix(in srgb,var(--good) 16%,var(--bg));border-color:var(--good);color:var(--good)}
+.mt.no{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:left;font-weight:600;line-height:1.35}
+.opt.right{background:color-mix(in srgb,var(--good) 16%,var(--bg));border-color:var(--good)}
+.opt.wrong{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad)}
+.fb{border-left:4px solid var(--teal);padding:6px 12px;margin:8px 0;font-size:16px}
+.sort{display:grid;gap:12px}
+.item{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.item p{font-weight:650;margin-bottom:8px}
+.choices{display:flex;flex-wrap:wrap;gap:6px}
+.choices button{font-size:15px;min-height:40px;padding:6px 12px}
+.choices button[aria-pressed=true].ok{background:var(--good);border-color:var(--good);color:var(--bg)}
+.choices button[aria-pressed=true].no{background:var(--bad);border-color:var(--bad);color:#fff}
+.why{font-size:15px;margin-top:8px;color:var(--mute)}
+.src{background:var(--bg);border:2px solid var(--ink);border-radius:10px;padding:16px 18px;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.6}
+.src cite{display:block;font-family:system-ui,sans-serif;font-style:normal;font-size:14px;color:var(--mute);margin-top:8px}
+.plain{border-left:4px solid var(--teal);padding:8px 14px;margin:10px 0;background:var(--bg)}
+.poem{font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.75}
+.poem .w{all:unset;cursor:pointer;border-radius:3px;padding:0 1px}
+.poem .w:hover{background:var(--panel)}
+.poem .w.hl{background:#ffe066;color:#1b1b1b}
+.poem .w:focus-visible{outline:2px solid var(--dab)}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:6px 18px;font-size:15px}
+.mapwrap{position:relative;aspect-ratio:3/2;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#f4f1e8}
+.mapwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:6px 14px;margin-top:10px;font-size:15px}
+.key>span{display:flex;gap:8px;align-items:flex-start}
+.key i{flex:none;width:18px;height:18px;border-radius:3px;margin-top:3px;border:1px solid #0003}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.bank button{font-size:15px;min-height:36px;padding:4px 10px;font-weight:600}
+.bank button.used{background:color-mix(in srgb,var(--good) 16%,var(--bg));border-color:var(--good)}
+.checks{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.checks li{display:flex;gap:8px;align-items:center;font-weight:600}
+.checks li::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}
+.checks li.ok{color:var(--good)}
+.checks li.ok::before{background:var(--good);border-color:var(--good)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.count{font-size:14px;color:var(--mute)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:14px;max-height:300px;overflow:auto}
+.turnin{border-top:3px solid var(--ink);margin-top:28px}
+@media(max-width:700px){.sq{min-height:120px;padding:10px 8px}.sq .ds{display:none}.sq svg.ic{width:32px;height:32px}.stamp{width:52px;height:52px;font-size:11px;right:4px;top:4px}.top{grid-template-columns:1fr}.names input{width:100%}.names label{flex:1 1 140px}.match{grid-template-columns:1fr}}
+@media(max-width:420px){.sq .chips{display:none}.sq .nm{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.mt.no{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div><h1>Final Review Bingo</h1><p class="muted" style="margin-top:6px">9th grade Ethnic Studies. Pick any square. Get 3 in a row for a BINGO.</p></div>
+    <div class="names">
+      <label for="nm">Your name<input type="text" id="nm" autocomplete="name"></label>
+      <label for="pt">Partner (optional)<input type="text" id="pt"></label>
+    </div>
+  </div>
+  <div id="main"></div>
+  <section class="turnin" id="turnin">
+    <h2 style="margin-top:22px">Turn it in</h2>
+    <p class="muted">Copy your work and paste it into the Google Classroom assignment. Your work saves in this browser as you go.</p>
+    <div class="row"><button class="primary" id="copy">Copy my work</button><span id="cst" role="status" style="font-weight:700"></span></div>
+    <p class="count" id="cneed"></p>
+    <details><summary style="cursor:pointer;font-weight:600">Preview what gets copied</summary><pre id="prev"></pre></details>
+  </section>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const words=s=>(String(s||"").trim().match(/\S+/g)||[]).length;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const UNITS=["Colonization of race & gender","Indigenous history & today","Sources of power","Levels of oppression","Immigration","Youth activism"];
+const chip=n=>`<span class="chip c${n}">${["","Colonization","Indigenous","Power","Oppression","Immigration","Activism"][n]}</span>`;
+
+/* ---------- content ---------- */
+const VOCAB=[
+["Colonization","When a group takes control of another people's land, labor and way of life.",1],
+["Social construct","An idea people made up and agreed on, like race. It is not a fact of biology.",1],
+["Race","A social construct. Colonizers grouped people by skin color to decide who had power.",1],
+["Gender","A social construct about roles for men, women and other genders. Many Indigenous nations had more than two.",1],
+["Hierarchy","A ranking where some groups are put above others.",1],
+["Indigenous","The first peoples of a land, like the Ohlone in the Bay Area.",2],
+["Resilience","Surviving hard times and staying strong as a community.",2],
+["Power","The ability to make others do what you want, or to make change happen.",3],
+["Numbers (source of power)","People organizing together: protests, petitions, walkouts, voting.",3],
+["State action","Power from laws, government and courts.",3],
+["Institutional oppression","Unfair rules or systems run by big institutions, like banks or governments.",4],
+["Interpersonal oppression","Unfair treatment between people, face to face, like a racist joke.",4],
+["Redlining","Banks and the government refused loans in neighborhoods of color, marked in red on maps.",4],
+["Stereotype","A fixed, oversimplified idea about a whole group of people.",4],
+["Privilege","Advantages a group gets just because of who they are.",4],
+["Marginalization","Pushing a group to the edges, with less power and fewer chances.",4],
+["Melting Pot","The story that all immigrants blend into one American culture and are welcomed the same way.",5],
+["Dominant narrative","The story told by the people with the most power.",5],
+["Counter-narrative","A story that challenges the dominant narrative, often from people left out of it.",5],
+["Chinese Exclusion Act","An 1882 law that blocked most Chinese immigrants. Many were held at Angel Island.",5],
+["Activism","Taking action for the greater good by challenging those in power to change laws or practices.",6],
+["Stakeholders","Anyone affected by an issue or interested in it.",6]];
+
+const QUIZ=[
+{u:1,q:"Virginia's 1662 law said a child is enslaved or free based on the mother. Why did enslavers want this law?",o:["To keep families together","So children of enslaved women became the enslaver's property","To give women more rights","To end slavery faster"],a:1,e:"Even if the father was a free Englishman, the child was enslaved. This made more enslaved people and more wealth for enslavers."},
+{u:1,q:"What does it mean that race is a social construct?",o:["Race is a fact of biology","People invented race categories to sort people and give power to some","Race was created by scientists in the 1990s","Race only matters in sports"],a:1,e:"Race was made up by people, especially colonizers, to rank groups and justify taking land and labor."},
+{u:1,q:"Writers like Cabeza de Vaca and John Smith called Indigenous gender roles \"savage\" or \"disorderly.\" Why does that matter?",o:["They were just describing what they saw","It helped Europeans justify conquering Indigenous people","It helped protect Indigenous cultures","It made peace treaties easier"],a:1,e:"Calling a culture \"savage\" made taking its land seem right to Europeans. That's colonial framing."},
+{u:1,q:"Virginia's 1643 tax counted Black women as field workers but not white women. What did this create?",o:["Equal treatment for all women","A difference based on race AND gender","A lower tax for Black families","Nothing important"],a:1,e:"The law treated women differently by race. It built a hierarchy using race and gender together."},
+{u:2,q:"Who are the Ohlone?",o:["Settlers who came from Spain","The Indigenous people of the San Francisco Bay Area and Monterey Bay","A tribe that disappeared long ago","A group from the East Coast"],a:1,e:"The Ohlone are the first peoples of the Bay Area. They survived the Spanish missions and are still here today."},
+{u:2,q:"What does Basketball or Nothing show about Navajo youth today?",o:["Native people only exist in history books","Native youth keep pride, community and identity today","Sports don't matter on the Navajo Nation","Everyone wants to leave the reservation"],a:1,e:"It's a counter-narrative: Native communities are alive, proud and resilient now, not only in the past."},
+{u:3,q:"Which of Eric Liu's sources of power is easiest for young people to use?",o:["Wealth","State action","Numbers","Physical force"],a:2,e:"Young people can organize together: walkouts, petitions, social media. That's the power of numbers."},
+{u:3,q:"A judge rules that a school policy is unfair. Which source of power is that?",o:["Ideas","State action","Social norms","Wealth"],a:1,e:"Courts, laws and government are state action."},
+{u:4,q:"Redlining is an example of what?",o:["Interpersonal oppression","Institutional oppression","A social norm","Activism"],a:1,e:"Banks and the government made the rules, so it's institutional. It affected whole neighborhoods for generations."},
+{u:5,q:"What does the Melting Pot story claim?",o:["All immigrants were welcomed and blended in the same way","Only some immigrants were allowed in","Immigrants should keep separate cultures","Immigration stopped in 1900"],a:0,e:"Angel Island is a counter-narrative: Chinese immigrants were held for weeks or months because of the Chinese Exclusion Act."},
+{u:5,q:"Why were many Chinese immigrants held at Angel Island?",o:["They were sick","The Chinese Exclusion Act blocked most Chinese immigrants","They didn't have money","Ellis Island was full"],a:1,e:"The 1882 Chinese Exclusion Act targeted Chinese people specifically. Most Europeans at Ellis Island were processed in hours."},
+{u:6,q:"In our activism lesson, what are stakeholders?",o:["People who own a business","People affected by an issue or interested in it","Only the people in power","Reporters"],a:1,e:"Stakeholders include the people most affected, the people with power and anyone who cares about the issue."}];
+
+const SOURCES=["Physical force","Wealth","State action","Social norms","Ideas","Numbers"];
+const POWER=[
+{t:"500 students walk out of class to protest a new rule.",a:5,e:"Lots of people acting together. Grassroots power."},
+{t:"A city council passes a law banning plastic bags.",a:2,e:"A law from government. Top-down power."},
+{t:"A billionaire pays for TV ads to win an election.",a:1,e:"Money used to get what you want. Top-down power."},
+{t:"Spanish soldiers forced Ohlone people to live and work at the missions.",a:0,e:"Force and violence. Top-down power."},
+{t:"Colonizers wrote that Indigenous gender roles were \"savage.\"",a:4,e:"A story or belief that changes how people think. Ideas can be used to harm or to help."},
+{t:"People stop using a slur because most people now see it as rude.",a:3,e:"An unwritten rule changed. That's a social norm."},
+{t:"Virginia passed a law in 1662 about which children would be enslaved.",a:2,e:"A law from government. State action."},
+{t:"A viral video makes people see an issue in a new way.",a:4,e:"It changed what people believe. Ideas are open to young people too."}];
+
+const OPP=[
+{t:"Banks refuse home loans to people in red-lined neighborhoods.",a:0,e:"A bank's rules, used on whole neighborhoods."},
+{t:"A classmate makes a joke based on a stereotype.",a:1,e:"One person to another, face to face."},
+{t:"The Chinese Exclusion Act blocks most Chinese immigrants.",a:0,e:"A law from the U.S. government."},
+{t:"A store worker follows a Black teen around the store.",a:1,e:"One person treating another unfairly."},
+{t:"A school dress code bans traditional hairstyles.",a:0,e:"A written rule from an institution (the school)."},
+{t:"An officer at Angel Island mocks a man's accent.",a:1,e:"One person harming another face to face. The bigger system made it more likely."},
+{t:"Virginia's 1662 law makes children of enslaved mothers enslaved.",a:0,e:"A law. Institutional."},
+{t:"A neighbor tells an immigrant family to \"go back where you came from.\"",a:1,e:"Face-to-face harm between people."}];
+
+const POEM=`Not like the brazen giant of Greek fame,
+With conquering limbs astride from land to land;
+Here at our sea-washed, sunset gates shall stand
+A mighty woman with a torch, whose flame
+Is the imprisoned lightning, and her name
+Mother of Exiles. From her beacon-hand
+Glows world-wide welcome; her mild eyes command
+The air-bridged harbor that twin cities frame.
+"Keep, ancient lands, your storied pomp!" cries she
+With silent lips. "Give me your tired, your poor,
+Your huddled masses yearning to breathe free,
+The wretched refuse of your teeming shore.
+Send these, the homeless, tempest-tost to me,
+I lift my lamp beside the golden door!"`;
+const HELP=[["brazen","bold, shameless"],["exiles","people forced to leave home"],["beacon","a guiding light"],["storied pomp","fancy shows of old wealth and history"],["huddled masses","crowds of people pressed together"],["yearning","wanting very badly"],["wretched refuse","people others threw away or rejected"],["teeming","crowded, overflowing"],["tempest-tost","thrown around by storms"]];
+
+const PROMPTS=[
+{u:1,t:"Colonization of race & gender",q:"Explain how colonizers used laws and ideas to create categories of race and gender.",bank:["colonization","social construct","race","gender","hierarchy","Indigenous","dominant narrative"],f:["Colonizers created categories of race and gender in order to…","For example, Virginia's 1662 law…","This shows… because…","For example, writers like John Smith…"]},
+{u:4,t:"Power & oppression",q:"Explain how redlining is institutional oppression and how its effects last today.",bank:["institutional oppression","interpersonal oppression","redlining","privilege","marginalization","wealth","power"],f:["Redlining is institutional oppression because…","For example, banks…","This still matters today because…","For example, neighborhoods that were redlined…"]},
+{u:5,t:"Immigration",q:"Explain how Angel Island challenges the Melting Pot story.",bank:["Melting Pot","dominant narrative","counter-narrative","Chinese Exclusion Act","assimilation","institutional oppression"],f:["The Melting Pot story says…","However, at Angel Island…","For example, one poem says…","This is a counter-narrative because…"]},
+{u:2,t:"Indigenous resilience & activism",q:"Explain how Indigenous people or young people use power to survive and create change.",bank:["resilience","Indigenous","numbers","ideas","social norms","activism","stakeholders"],f:["Indigenous people / young people show power by…","For example, the Ohlone…","For example, in Basketball or Nothing…","This matters because…"]}];
+
+const SQ=[
+{id:"vocab",nm:"Vocab cards + match",ds:"Flip the cards, then match terms to meanings.",u:[1,3,4,5,6],ic:"cards"},
+{id:"quiz",nm:"Quick quiz",ds:"12 questions from every unit.",u:[1,2,3,4,5,6],ic:"check"},
+{id:"power",nm:"Sources of power sort",ds:"Name Eric Liu's source of power in 8 examples.",u:[3,1],ic:"bolt"},
+{id:"va",nm:"Primary source: Virginia law",ds:"Read the 1662 law and explain it.",u:[1],ic:"scroll"},
+{id:"cr",nm:"Close read: immigration",ds:"Final exam practice. Read a poem closely.",u:[5],ic:"lens",star:1},
+{id:"opp",nm:"Oppression sort",ds:"Institutional or interpersonal? Sort 8 examples.",u:[4,5],ic:"scale"},
+{id:"map",nm:"Image analysis: redlining map",ds:"Read a map and explain its message.",u:[4],ic:"map"},
+{id:"sa",nm:"Short answer practice",ds:"Write a paragraph with a live checklist.",u:[1,2,4,5],ic:"pen"},
+{id:"bd",nm:"Brain dump + sketchnote",ds:"List what you remember from each unit.",u:[1,2,3,4,5,6],ic:"cloud"}];
+
+const ICON={
+cards:`<rect x="6" y="10" width="24" height="30" rx="3" fill="var(--u3)" stroke="currentColor" stroke-width="2"/><rect x="16" y="6" width="24" height="30" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><path d="M22 16h12M22 22h12M22 28h7" stroke="currentColor" stroke-width="2"/>`,
+check:`<rect x="6" y="6" width="34" height="34" rx="6" fill="var(--u5)" stroke="currentColor" stroke-width="2"/><path d="M13 23l7 7 13-14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+bolt:`<circle cx="23" cy="23" r="18" fill="var(--u3)" stroke="currentColor" stroke-width="2"/><path d="M25 9L14 26h8l-3 12 12-18h-8z" fill="currentColor"/>`,
+scroll:`<path d="M10 8h22a4 4 0 0 1 4 4v26H14a4 4 0 0 1-4-4z" fill="var(--u1)" stroke="currentColor" stroke-width="2"/><path d="M16 16h14M16 22h14M16 28h10" stroke="currentColor" stroke-width="2"/>`,
+lens:`<circle cx="20" cy="20" r="12" fill="var(--u6)" stroke="currentColor" stroke-width="3"/><path d="M29 29l10 10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M14 18h12M14 23h8" stroke="currentColor" stroke-width="2"/>`,
+scale:`<path d="M23 6v32M12 38h22" stroke="currentColor" stroke-width="3"/><path d="M8 12h30" stroke="currentColor" stroke-width="2.5"/><path d="M8 12l-5 12h10zM38 12l-5 12h10z" fill="var(--u4)" stroke="currentColor" stroke-width="2"/>`,
+map:`<rect x="5" y="8" width="36" height="30" rx="2" fill="#f4f1e8" stroke="currentColor" stroke-width="2"/><rect x="8" y="11" width="13" height="11" fill="#8fbf7f"/><rect x="23" y="11" width="15" height="11" fill="#e3c75a"/><rect x="8" y="24" width="13" height="11" fill="#7fa6c9"/><rect x="23" y="24" width="15" height="11" fill="#d4655b"/>`,
+pen:`<rect x="6" y="6" width="28" height="34" rx="3" fill="var(--u2)" stroke="currentColor" stroke-width="2"/><path d="M12 15h16M12 21h16M12 27h9" stroke="currentColor" stroke-width="2"/><path d="M40 16L26 34l-4 2 1-4 14-18z" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>`,
+cloud:`<path d="M12 34a8 8 0 0 1 0-16 10 10 0 0 1 19-3 8 8 0 0 1 4 15z" fill="var(--u2)" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="25" r="2" fill="currentColor"/><circle cx="23" cy="25" r="2" fill="currentColor"/><circle cx="30" cy="25" r="2" fill="currentColor"/>`};
+
+/* ---------- state ---------- */
+const KEY="es-review-bingo-v1";
+const blank=()=>({name:"",partner:"",view:null,vocab:{seen:[],matched:[],round:null},quiz:{ans:{}},power:{},opp:{},va:["","",""],map:["","",""],cr:{hl:[],r:["","","",""]},sa:{p:0,text:""},bd:{u:["","","","","",""],sum:"",sk:false}});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const hd=window.claude?.hot?.data;if(hd&&hd.vocab)S=hd;
+if(!S||!S.vocab)S=blank();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+
+/* ---------- completion ---------- */
+const saChecks=()=>{const p=PROMPTS[S.sa.p],t=S.sa.text.toLowerCase();
+  const ex=(t.match(/for example/g)||[]).length;
+  const cn=(t.match(/\b(but|because|so|however)\b/g)||[]).length;
+  const used=p.bank.filter(w=>t.includes(w.toLowerCase()));
+  return {ex,cn,used,w:words(t),ok:ex>=2&&cn>=2&&used.length>=3&&words(t)>=60}};
+const DONE={
+vocab:()=>S.vocab.matched.length>=6,
+quiz:()=>Object.keys(S.quiz.ans).length===QUIZ.length,
+power:()=>POWER.every((x,i)=>S.power[i]===x.a),
+opp:()=>OPP.every((x,i)=>S.opp[i]===x.a),
+va:()=>S.va.every(r=>words(r)>=12),
+map:()=>S.map.every(r=>words(r)>=12),
+cr:()=>S.cr.hl.length>=3&&S.cr.r.every(r=>words(r)>=12),
+sa:()=>saChecks().ok,
+bd:()=>S.bd.u.filter(x=>words(x)>=3).length>=4&&words(S.bd.sum)>=8};
+const isDone=i=>DONE[SQ[i].id]();
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const bingos=()=>LINES.filter(l=>l.every(isDone));
+
+/* ---------- card ---------- */
+function renderCard(){
+  const b=bingos(),inLine=new Set(b.flat()),n=SQ.filter((_,i)=>isDone(i)).length;
+  $("main").innerHTML=`<div class="status"><span class="pill">${n} of 9 squares done</span>${b.length?`<span class="pill win">BINGO${b.length>1?" ×"+b.length:""}!</span>`:`<span class="pill">Get 3 in a row for BINGO</span>`}${n===9?`<span class="pill win">Blackout! Every square done</span>`:""}</div>
+  <div class="card"><div class="letters"><span style="grid-column:1/-1">B · I · N · G · O</span></div><div class="grid">${SQ.map((s,i)=>`<button class="sq${s.star?" star":""}${inLine.has(i)?" line":""}" data-open="${i}" aria-label="${esc(s.nm)}${isDone(i)?", done":""}"><svg class="ic" viewBox="0 0 46 46" aria-hidden="true">${ICON[s.ic]}</svg><span class="nm">${esc(s.nm)}</span><span class="ds">${esc(s.ds)}</span><span class="chips">${s.u.length>=5?`<span class="chip" style="background:var(--panel)">All units</span>`:s.u.map(chip).join("")}</span>${isDone(i)?`<span class="stamp">DONE</span>`:""}</button>`).join("")}</div></div>
+  <div class="legend">${UNITS.map((u,i)=>`<span><i class="c${i+1}"></i>${esc(u)}</span>`).join("")}</div>`;
+}
+
+/* ---------- views ---------- */
+const head=i=>{const s=SQ[i];return `<button class="back" data-home>← Back to the bingo card</button><h2>${esc(s.nm)}</h2><div class="row" style="gap:4px;margin-bottom:8px">${s.u.map(chip).join("")}</div>`};
+const status=i=>isDone(i)?`<div class="done">Square complete. It's stamped on your card.</div>`:`<div class="todo" id="todo">${esc(TODO[SQ[i].id]())}</div>`;
+const TODO={
+vocab:()=>`To finish: match all 6 pairs in one round (${S.vocab.matched.length}/6).`,
+quiz:()=>`To finish: answer all 12 questions (${Object.keys(S.quiz.ans).length}/12).`,
+power:()=>`To finish: get all 8 right (${POWER.filter((x,i)=>S.power[i]===x.a).length}/8).`,
+opp:()=>`To finish: get all 8 right (${OPP.filter((x,i)=>S.opp[i]===x.a).length}/8).`,
+va:()=>`To finish: answer all 3 questions, at least 12 words each.`,
+map:()=>`To finish: answer all 3 questions, at least 12 words each.`,
+cr:()=>`To finish: highlight 3+ words (${S.cr.hl.length} so far) and answer all 4 questions, 12+ words each.`,
+sa:()=>`To finish: meet every item on the checklist.`,
+bd:()=>`To finish: fill in at least 4 units (3+ words each) and the sketchnote sentence.`};
+const ta=(key,i,frame,label)=>`<label class="frame" for="${key}-${i}">${frame}</label><textarea id="${key}-${i}" data-ta="${key}" data-i="${i}" aria-label="${esc(label||"Your answer")}">${esc(key==="cr"?S.cr.r[i]:S[key][i])}</textarea>`;
+
+function vVocab(i){
+  const v=S.vocab;v.ci=v.ci||0;v.flip=!!v.flip;
+  const c=VOCAB[v.ci];
+  if(!v.round||v.round.length!==6){v.round=shuf(VOCAB.map((_,k)=>k)).slice(0,6);v.matched=[];v.right=shuf(v.round)}
+  return head(i)+`<p>Read each card, say the meaning in your own words, then flip to check.</p>
+  <div class="flash"><button class="fc${v.flip?" back":""}" data-flip>${v.flip?esc(c[1]):esc(c[0])}<small>${v.flip?"Tap to see the term":"Tap to flip"}</small></button></div>
+  <div class="row"><button data-vc="-1">← Back</button><span class="grow count" style="text-align:center">Card ${v.ci+1} of ${VOCAB.length} · ${UNITS[c[2]-1]}</span><button data-vc="1">Next →</button></div>
+  <h3>Match it</h3><p>Tap a term, then tap its meaning.</p>
+  <div class="match"><div class="col">${v.round.map(k=>`<button class="mt${v.matched.includes(k)?" ok":""}${v.selT===k?" sel":""}" data-mt="${k}" ${v.matched.includes(k)?"disabled":""}>${esc(VOCAB[k][0])}</button>`).join("")}</div>
+  <div class="col">${v.right.map(k=>`<button class="mt${v.matched.includes(k)?" ok":""}" data-md="${k}" ${v.matched.includes(k)?"disabled":""}>${esc(VOCAB[k][1])}</button>`).join("")}</div></div>
+  <div class="row" style="margin-top:10px"><button data-newround>New set of 6</button></div>`+status(i);
+}
+function vQuiz(i){
+  const A=S.quiz.ans,n=Object.keys(A).length,score=QUIZ.filter((q,k)=>A[k]===q.a).length;
+  S.quiz.ord=S.quiz.ord||QUIZ.map(q=>shuf(q.o.map((_,j)=>j)));
+  return head(i)+`<p>Pick the best answer. You'll see why right away.</p>`+QUIZ.map((q,k)=>{const got=A[k]!=null;return `<div class="box"><div class="row" style="justify-content:space-between"><b>Question ${k+1}</b>${chip(q.u)}</div><p style="margin-top:6px;font-weight:650">${esc(q.q)}</p><div class="opts">${S.quiz.ord[k].map(j=>[q.o[j],j]).map(([o,j])=>`<button class="opt${got&&j===q.a?" right":""}${got&&A[k]===j&&j!==q.a?" wrong":""}" data-qa="${k}:${j}" ${got?"disabled":""}>${esc(o)}</button>`).join("")}</div>${got?`<div class="fb"><b>${A[k]===q.a?"Correct.":"Not quite."}</b> ${esc(q.e)}</div>`:""}</div>`}).join("")+
+  (n===QUIZ.length?`<div class="box"><b>Score: ${score} / 12.</b> ${score>=9?"Strong work.":"Look back at the ones you missed, then try again."} <button data-qreset style="margin-left:8px">Try again</button></div>`:"")+status(i);
+}
+function vSort(i,key,list,labels,intro){
+  return head(i)+intro+`<div class="sort">${list.map((x,k)=>{const a=S[key][k],ok=a===x.a;return `<div class="item"><p>${k+1}. ${esc(x.t)}</p><div class="choices">${labels.map((l,j)=>`<button data-sort="${key}:${k}:${j}" aria-pressed="${a===j}" class="${a===j?(ok?"ok":"no"):""}">${esc(l)}</button>`).join("")}</div>${a!=null?`<div class="why">${ok?"<b style='color:var(--good)'>Yes.</b> "+esc(x.e):"<b style='color:var(--bad)'>Try again.</b>"}</div>`:""}</div>`}).join("")}</div>`+status(i);
+}
+function vVA(i){
+  return head(i)+`<p>A <b>primary source</b> is something made at the time. Read this law, then use the plain-English version to help you.</p>
+  <div class="src">"Whereas some doubts have arisen whether children got by any Englishman upon a negro woman should be slave or free, be it therefore enacted and declared by this present grand assembly, that all children born in this country shall be held bond or free only according to the condition of the mother."<cite>Virginia General Assembly, December 1662. Spelling modernized. "Negro" is the historical term used in the original law.</cite></div>
+  <div class="plain"><b>In plain English:</b> If a child's mother is enslaved, the child is enslaved too, even if the father is a free white Englishman.</div>
+  <div class="plain"><b>Connect it:</b> In 1643, Virginia taxed African women as field workers, the same as men. English women were not taxed this way. Both laws treated women differently by race.</div>
+  <h3>1. Sourcing</h3>${ta("va",0,"<b>Who</b> made this law, and <b>who</b> did it help? Start: <i>This law was made by… It helped… because…</i>")}
+  <h3>2. Close read</h3>${ta("va",1,"What does <b>\"according to the condition of the mother\"</b> mean? Start: <i>This phrase means… So a child…</i>")}
+  <h3>3. Big idea</h3>${ta("va",2,"How did this law use <b>race and gender</b> to build a hierarchy? Start: <i>This law used race and gender to… For example…</i>")}`+status(i);
+}
+function mapSVG(){
+  const g={A:"#8fbf7f",B:"#7fa6c9",C:"#e3c75a",D:"#d4655b"};
+  const blocks=[["A",30,30,90,90],["A",160,30,110,70],["B",280,30,120,90],["B",30,130,90,80],["B",130,110,140,60],["C",410,30,160,100],["C",280,130,120,80],["C",130,180,140,90],["D",410,140,160,100],["D",30,220,90,150],["D",130,280,140,90],["C",280,220,120,70],["D",280,300,120,70],["D",410,250,160,120]];
+  return `<svg viewBox="0 0 600 400" role="img" aria-label="Simplified redlining map: green A areas in the northwest, blue B and yellow C areas in the middle, red D areas along the south and east near the rail line and factories."><rect width="600" height="400" fill="#f4f1e8"/>
+  ${blocks.map(([k,x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${g[k]}" stroke="#3b3b3b" stroke-width="1.5" opacity=".92"/><text x="${x+w/2}" y="${y+h/2+9}" text-anchor="middle" font-size="26" font-weight="800" fill="#1b1b1b" font-family="system-ui">${k}</text>`).join("")}
+  <path d="M0 385 C150 360 260 395 400 378 S560 360 600 372" stroke="#5d8fae" stroke-width="16" fill="none"/>
+  <path d="M400 0 L400 400" stroke="#2b2b2b" stroke-width="5" stroke-dasharray="12 6"/>
+  <g fill="#3b3b3b"><rect x="545" y="300" width="18" height="40"/><rect x="520" y="318" width="22" height="22"/></g>
+  <text x="408" y="20" font-size="13" font-weight="700" fill="#1b1b1b" font-family="system-ui">rail line</text>
+  <text x="508" y="296" font-size="13" font-weight="700" fill="#1b1b1b" font-family="system-ui">factories</text>
+  <circle cx="46" cy="44" r="8" fill="#3f7a3a"/><circle cx="60" cy="50" r="6" fill="#3f7a3a"/></svg>`;
+}
+function vMap(i){
+  return head(i)+`<p>In the 1930s, a government agency (HOLC) graded neighborhoods for banks. Banks used these maps to decide who got home loans.</p>
+  <div class="mapwrap">${mapSVG()}</div>
+  <p class="muted" style="margin-top:6px">Simplified example based on 1930s HOLC maps, not a real city.</p>
+  <div class="key"><span><i style="background:#8fbf7f"></i><span><b>A "Best":</b> mostly white, wealthy. Easy loans.</span></span><span><i style="background:#7fa6c9"></i><span><b>B "Still desirable"</b></span></span><span><i style="background:#e3c75a"></i><span><b>C "Declining"</b>: often immigrant or working-class</span></span><span><i style="background:#d4655b"></i><span><b>D "Hazardous":</b> often Black and immigrant families. Banks said no.</span></span></div>
+  <div class="plain"><b>What the map-makers wrote:</b> On real maps, neighborhoods were often graded "D" just because Black or immigrant families lived there.</div>
+  <h3>1. Details</h3>${ta("map",0,"Name <b>2 details</b> you see and why they matter. Start: <i>I notice… This matters because…</i>")}
+  <h3>2. Main message</h3>${ta("map",1,"What does this map show about <b>institutional oppression</b>? Start: <i>The map shows that… because…</i>")}
+  <h3>3. Then and now</h3>${ta("map",2,"How could a \"D\" grade in the 1930s still affect families <b>today</b>? Start: <i>Families in red areas could not… so today…</i>")}`+status(i);
+}
+function vCR(i){
+  const H=new Set(S.cr.hl);let k=0;
+  const poem=POEM.split("\n").map(line=>line.split(/(\s+)/).map(t=>/\s/.test(t)?t:`<button class="w${H.has(k)?" hl":""}" data-hl="${k}">${esc(t)}</button>${(k++,"")}`).join("")).join("<br>");
+  return head(i)+`<div class="box"><b>Why this square matters:</b> your final may include a close reading about immigration. This is the practice.</div>
+  <p><b>Step 1. Read it twice.</b> This poem was written in 1883. Since 1903 it has been on a plaque inside the base of the Statue of Liberty, which Ellis Island immigrants saw as they arrived.</p>
+  <p><b>Step 2. Highlight.</b> Tap at least 3 words that show <b>strong feeling</b> or <b>who is welcome</b>. Tap again to remove.</p>
+  <div class="src poem">${poem}<cite>"The New Colossus," Emma Lazarus, 1883</cite></div>
+  <details class="box"><summary style="cursor:pointer;font-weight:700">Word help</summary><div class="words" style="margin-top:8px">${HELP.map(([w,d])=>`<span><b>${esc(w)}</b>: ${esc(d)}</span>`).join("")}</div></details>
+  <p><b>Step 3. Answer.</b></p>
+  <h3>What</h3>${ta("cr",0,"What is this poem saying, in your own words? Start: <i>The poem says that America…</i>")}
+  <h3>How</h3>${ta("cr",1,"Pick one word or phrase you highlighted. Why did the poet choose it? Start: <i>The phrase \"___\" shows… because…</i>")}
+  <h3>Why</h3>${ta("cr",2,"What story about immigration does this poem tell? Is it the <b>dominant narrative</b>? Start: <i>This poem tells the story that… This is the dominant narrative because…</i>")}
+  <h3>Compare</h3><div class="plain">Angel Island poet: <i>"Imprisoned in the wooden building day after day"</i> and <i>"My freedom withheld."</i></div>${ta("cr",3,"How does the Angel Island poet's experience <b>challenge</b> \"Give me your tired, your poor\"? Start: <i>Lazarus says… but the Angel Island poet… This shows…</i>")}`+status(i);
+}
+function vSA(i){
+  const p=PROMPTS[S.sa.p],c=saChecks();
+  return head(i)+`<p>Choose one prompt. Write one paragraph. The checklist updates as you type.</p>
+  <div class="tabs">${PROMPTS.map((x,j)=>`<button data-sap="${j}" aria-pressed="${S.sa.p===j}">${esc(x.t)}</button>`).join("")}</div>
+  <div class="box"><b>Prompt:</b> ${esc(p.q)}<div style="margin-top:8px"><b>Word bank</b> <span class="muted">(tap to add)</span></div><div class="bank">${p.bank.map(w=>`<button data-bank="${esc(w)}" class="${c.used.includes(w)?"used":""}">${esc(w)}</button>`).join("")}</div>
+  <b>Sentence starters</b><ul style="margin:6px 0 0;padding-left:20px">${p.f.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>
+  <label for="satext" class="frame"><b>Your paragraph</b></label><textarea id="satext" style="min-height:200px">${esc(S.sa.text)}</textarea>
+  <ul class="checks" id="sachk"></ul>`+status(i);
+}
+function chkHTML(){const c=saChecks();return [[c.w>=60,`At least 60 words (${c.w})`],[c.ex>=2,`"For example" at least 2 times (${c.ex})`],[c.cn>=2,`"but, because, so, however" at least 2 times (${c.cn})`],[c.used.length>=3,`3 word bank terms (${c.used.length})`]].map(([ok,t])=>`<li class="${ok?"ok":""}">${t}</li>`).join("")}
+function vBD(i){
+  return head(i)+`<p>Without looking at notes, list everything you remember from each unit: words, people, events, examples. Short is fine. Commas are fine.</p>`+
+  UNITS.map((u,k)=>`<label class="frame" for="bd-${k}"><span class="chip c${k+1}">${esc(u)}</span></label><textarea id="bd-${k}" data-bd="${k}" style="min-height:70px" placeholder="${["e.g., 1662 law, John Smith, race is made up…","e.g., Ohlone, missions, Basketball or Nothing…","e.g., the 6 sources: physical force…","e.g., redlining, institutional…","e.g., Melting Pot, Angel Island…","e.g., stakeholders, who has the power…"][k]}">${esc(S.bd.u[k])}</textarea>`).join("")+
+  `<h3>Sketchnote</h3><p>On paper, make a sketchnote for one unit: big ideas with drawings, arrows and boxes. You don't need to draw well.</p>
+  <label class="frame" for="bdsum">Start: <i>My sketchnote is about… One big idea is… because…</i></label><textarea id="bdsum">${esc(S.bd.sum)}</textarea>`+status(i);
+}
+
+function render(){
+  const v=S.view;
+  if(v==null){renderCard()}
+  else{const id=SQ[v].id;
+    $("main").innerHTML=`<div class="view">${id==="vocab"?vVocab(v):id==="quiz"?vQuiz(v):id==="power"?vSort(v,"power",POWER,SOURCES,`<p>Eric Liu's <b>6 sources of power</b>: physical force, wealth, state action, social norms, ideas and numbers. Pick the source in each example.</p>`):id==="opp"?vSort(v,"opp",OPP,["Institutional","Interpersonal"],`<p><b>Institutional</b> = unfair rules or systems from banks, governments or schools. <b>Interpersonal</b> = unfair treatment between people, face to face.</p>`):id==="va"?vVA(v):id==="map"?vMap(v):id==="cr"?vCR(v):id==="sa"?vSA(v):vBD(v)}<button class="back" data-home style="margin-top:16px">← Back to the bingo card</button></div>`;
+    if(id==="sa")$("sachk").innerHTML=chkHTML();
+  }
+  renderExport();save();
+}
+function refreshStatus(){const v=S.view;if(v==null)return;const t=$("todo");
+  if(isDone(v)){if(t)t.outerHTML=`<div class="done">Square complete. It's stamped on your card.</div>`}else if(t)t.textContent=TODO[SQ[v].id]();
+  renderExport();save()}
+
+/* ---------- export ---------- */
+function exportText(){
+  const L=[];const b=bingos().length,n=SQ.filter((_,i)=>isDone(i)).length;
+  L.push("ETHNIC STUDIES FINAL REVIEW BINGO");
+  L.push(`Name: ${S.name.trim()||"(no name)"}${S.partner.trim()?"  |  Partner: "+S.partner.trim():""}`);
+  L.push(`Squares done: ${n}/9  |  Bingos: ${b}`);L.push("");
+  SQ.forEach((s,i)=>L.push(`[${isDone(i)?"x":" "}] ${s.nm}`));
+  const sc=QUIZ.filter((q,k)=>S.quiz.ans[k]===q.a).length;
+  if(Object.keys(S.quiz.ans).length)L.push("",`QUICK QUIZ: ${sc}/12`);
+  const block=(t,qs,ans)=>{if(ans.some(a=>a.trim())){L.push("",t);qs.forEach((q,k)=>L.push(`${q}: ${ans[k].trim()||"(blank)"}`))}};
+  block("PRIMARY SOURCE: VIRGINIA 1662 LAW",["1. Sourcing","2. Close read","3. Big idea"],S.va);
+  block("IMAGE ANALYSIS: REDLINING MAP",["1. Details","2. Main message","3. Then and now"],S.map);
+  if(S.cr.hl.length||S.cr.r.some(a=>a.trim())){const toks=POEM.split(/\s+/);L.push("","CLOSE READ: \"THE NEW COLOSSUS\"",`Words I highlighted: ${S.cr.hl.slice().sort((a,b)=>a-b).map(k=>toks[k]).join(", ")||"(none)"}`);["What","How","Why","Compare"].forEach((q,k)=>L.push(`${q}: ${S.cr.r[k].trim()||"(blank)"}`))}
+  if(S.sa.text.trim())L.push("",`SHORT ANSWER (${PROMPTS[S.sa.p].t})`,`Prompt: ${PROMPTS[S.sa.p].q}`,S.sa.text.trim());
+  if(S.bd.u.some(x=>x.trim())||S.bd.sum.trim()){L.push("","BRAIN DUMP");UNITS.forEach((u,k)=>{if(S.bd.u[k].trim())L.push(`${u}: ${S.bd.u[k].trim()}`)});if(S.bd.sum.trim())L.push(`Sketchnote: ${S.bd.sum.trim()}`)}
+  return L.join("\n");
+}
+function renderExport(){$("prev").textContent=exportText();const need=!S.name.trim();$("copy").disabled=need;$("cneed").textContent=need?"Type your name at the top to turn in.":""}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t||t.id==="copy")return;const d=t.dataset;
+  if(d.open!=null){S.view=+d.open;render();scrollTo({top:0});return}
+  if(d.home!=null){S.view=null;render();return}
+  const v=S.vocab;
+  if(d.flip!=null){v.flip=!v.flip;render();return}
+  if(d.vc){v.ci=(v.ci+ +d.vc+VOCAB.length)%VOCAB.length;v.flip=false;render();return}
+  if(d.newround!=null){v.round=null;v.selT=null;render();return}
+  if(d.mt){v.selT=+d.mt;render();return}
+  if(d.md){if(v.selT==null)return;if(v.selT===+d.md){v.matched.push(+d.md);v.selT=null;render()}else{t.classList.remove("no");void t.offsetWidth;t.classList.add("no")}return}
+  if(d.qa){const[k,j]=d.qa.split(":").map(Number);S.quiz.ans[k]=j;const y=scrollY;render();scrollTo({top:y});return}
+  if(d.qreset!=null){S.quiz.ans={};S.quiz.ord=null;render();scrollTo({top:0});return}
+  if(d.sort){const[key,k,j]=[d.sort.split(":")[0],...d.sort.split(":").slice(1).map(Number)];S[key][k]=j;const y=scrollY;render();scrollTo({top:y});return}
+  if(d.hl!=null){const k=+d.hl,a=S.cr.hl,ix=a.indexOf(k);ix>-1?a.splice(ix,1):a.push(k);t.classList.toggle("hl");refreshStatus();return}
+  if(d.sap!=null){S.sa.p=+d.sap;render();return}
+  if(d.bank){const ta=$("satext");const add=(ta.value&&!/\s$/.test(ta.value)?" ":"")+d.bank+" ";const pos=ta.selectionStart??ta.value.length;ta.value=ta.value.slice(0,pos)+add+ta.value.slice(pos);S.sa.text=ta.value;ta.focus();ta.selectionStart=ta.selectionEnd=pos+add.length;$("sachk").innerHTML=chkHTML();document.querySelectorAll("[data-bank]").forEach(b=>b.classList.toggle("used",saChecks().used.includes(b.dataset.bank)));refreshStatus();return}
+});
+document.addEventListener("input",e=>{
+  const t=e.target,d=t.dataset;
+  if(t.id==="nm"){S.name=t.value;renderExport();save();return}
+  if(t.id==="pt"){S.partner=t.value;renderExport();save();return}
+  if(d.ta){const i=+d.i;if(d.ta==="cr")S.cr.r[i]=t.value;else S[d.ta][i]=t.value;refreshStatus();return}
+  if(t.id==="satext"){S.sa.text=t.value;$("sachk").innerHTML=chkHTML();document.querySelectorAll("[data-bank]").forEach(b=>b.classList.toggle("used",saChecks().used.includes(b.dataset.bank)));refreshStatus();return}
+  if(d.bd!=null){S.bd.u[+d.bd]=t.value;refreshStatus();return}
+  if(t.id==="bdsum"){S.bd.sum=t.value;refreshStatus();return}
+});
+$("copy").addEventListener("click",async()=>{const txt=exportText();let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(e2){}}
+  if(ok)$("cst").textContent="Copied. Paste it into Google Classroom.";
+  else{$("cst").textContent="Couldn't copy. Open the preview, select the text and press Ctrl+C.";document.querySelector("details:last-of-type").open=true}});
+$("nm").value=S.name;$("pt").value=S.partner;
+render();
+}
+</script>
+
+</body>
+</html>
